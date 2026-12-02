@@ -1,0 +1,11 @@
+# The image is built from the Dockerfile alone; nothing in the repo is copied in.
+.git
+.github
+.gitignore
+.dockerignore
+.env
+.env.*
+compose.yml
+README.md
+LICENSE
+*.md
