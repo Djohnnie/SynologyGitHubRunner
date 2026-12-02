@@ -1,0 +1,13 @@
+version: 2
+updates:
+  # Base image tag in the Dockerfile (myoung34/github-runner).
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+
+  # Action versions in .github/workflows.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
