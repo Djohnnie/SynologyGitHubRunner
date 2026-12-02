@@ -1,0 +1,3 @@
+# Files copied to the NAS or used in Linux builds must keep LF line endings,
+# otherwise values in .env can end up with a trailing carriage return.
+* text=auto eol=lf
