@@ -1,0 +1,34 @@
+# Synology Container Manager project for the self-hosted GitHub Actions runner.
+# Put this file and a filled-in .env (copied from .env.example) in
+# /volume1/docker/github-runner/ and create the project from that folder.
+
+services:
+  github-runner:
+    image: ghcr.io/djohnnie/synologygithubrunner:latest
+    container_name: github-runner
+    restart: always
+
+    # RUNNER_SCOPE, REPO_URL / ORG_NAME, ACCESS_TOKEN, RUNNER_NAME and LABELS
+    # come from the .env file next to this file.
+    env_file:
+      - .env
+
+    environment:
+      # Re-register after every job, so each job starts from a clean runner.
+      EPHEMERAL: "true"
+      # Must match the work-directory volume below.
+      RUNNER_WORKDIR: /volume1/docker/github-runner/work
+      # Runner auto-update stays on: GitHub rejects runners that are too old.
+      # Do NOT add DISABLE_AUTO_UPDATE here; the entrypoint treats any value,
+      # even "false", as "disable".
+
+    volumes:
+      # Jobs run `docker` against the NAS's own Docker engine.
+      - /var/run/docker.sock:/var/run/docker.sock
+      # The work directory uses the SAME absolute path on the host and in the
+      # container. Because jobs talk to the host's Docker daemon through the
+      # socket, any bind mount a job creates (e.g. `docker run -v $PWD:/src`,
+      # or container actions and `services:`) is resolved by the host, against
+      # host paths. With identical paths, the checkout the runner sees is also
+      # where the host's Docker finds it.
+      - /volume1/docker/github-runner/work:/volume1/docker/github-runner/work
