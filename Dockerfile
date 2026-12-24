@@ -7,7 +7,7 @@
 # installed here: openssh-client, rsync, jq, curl, git, ca-certificates, plus
 # the Docker CLI with buildx/compose plugins and the GitHub CLI.
 # (See build/config.json and build/install_base.sh in myoung34/docker-github-actions-runner.)
-FROM myoung34/github-runner:2.338.2-ubuntu-resolute
+FROM myoung34/github-runner:2.339.1-ubuntu-resolute
 
 LABEL org.opencontainers.image.source="https://github.com/Djohnnie/SynologyGitHubRunner" \
       org.opencontainers.image.description="Self-hosted GitHub Actions runner for a Synology NAS (based on myoung34/github-runner)" \
